@@ -1,0 +1,20 @@
+SIBA PLUGINS (squashfs-root-2/siba/plugins/)
+=============================================
+libandroidauto.so   Android Auto host
+libcarplay.so       Apple CarPlay host
+libbtphone.so       Bluetooth phone/HFP
+libbtaudio.so       Bluetooth audio/A2DP
+libtuner.so         FM/AM radio tuner
+libcamera.so        Backup camera
+libmplayer.so       Media player
+libsettings.so      Settings UI
+libhome.so          Home screen
+libinitial.so       Initialization
+libdevicelist.so    Connected device list
+libaux.so           AUX input
+libaudset.so        Audio settings
+libtestmode.so      Factory/test mode UI
+libmcuupdate.so     MCU firmware update
+libmonitoroff.so    Display off/sleep
+libshallowsleep.so  Shallow sleep mode
+libsourceoff.so     Source off handler

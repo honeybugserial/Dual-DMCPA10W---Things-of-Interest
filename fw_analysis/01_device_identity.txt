@@ -1,0 +1,16 @@
+DEVICE IDENTITY
+===============
+Manufacturer:   Namsung Electronics
+Brand/Model:    Dual DMCPA10W
+Platform:       Sunplus SPHE8388 "Gemini" (disc variant)
+SoC:            SPHE8388 ARM 32-bit
+Kernel:         Linux 4.9.217
+Build Date:     2024-03-26
+Display:        1024x600
+WiFi:           Realtek RTL8821CS
+AA Version:     4.0
+SW Version:     2.1.8
+OEM App:        techwin/dmcpa10w_cfg
+SDK Config:     gemini_servo_cfg
+Kernel Config:  gemini_8368_U_defconfig
+eCos Config:    sunplus/gemini_disc

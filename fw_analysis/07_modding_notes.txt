@@ -1,0 +1,38 @@
+MODDING NOTES
+=============
+
+CURRENT STATUS:
+  squashfs-root-modified/ = rootfs copy with telnetd added to init.rc
+  rootfs_new.squashfs     = repacked rootfs (root:root ownership)
+  ISPBOOOT.BIN.bak        = original backup (DO NOT DELETE)
+
+PENDING - OPTION A (flip debug property, simpler):
+  1. Edit squashfs-root-modified/default.prop
+     Change: ro.debug.by.net=0
+     To:     ro.debug.by.net=1
+  2. Repack rootfs:
+     mksquashfs squashfs-root-modified/ rootfs_new.squashfs \
+       -comp gzip -b 32768 -noappend -no-xattrs \
+       -force-uid 0 -force-gid 0
+  3. Patch into BIN:
+     cp ISPBOOOT.BIN.bak ISPBOOOT.BIN
+     dd if=rootfs_new.squashfs of=ISPBOOOT.BIN \
+       bs=4096 seek=2111 conv=notrunc
+  4. Flash via USB/SD
+
+PENDING - OPTION B (telnetd, confirmed working approach):
+  init.rc already modified in squashfs-root-modified/
+  Just repack and patch (same steps as above)
+
+FLASHING:
+  Put ISPBOOOT.BIN on USB/SD card root
+  Boot unit - ISP script detects and auto-flashes
+  No special tool needed
+
+POST-ROOT IDEAS:
+  - Drop custom siba to /media/flash/nvm/siba
+    and uncomment SIBA_DIR line in launcher.sh
+  - Trigger factory test mode via DBus
+  - Use gdbserver in /siba/tools/ for debugging
+  - Explore /media/flash/nvm/ contents
+  - Check MCU comms on /dev/ttyS1

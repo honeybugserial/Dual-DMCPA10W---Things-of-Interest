@@ -1,0 +1,10 @@
+#Action init
+on init
+    mount squashfs /dev/blockrom9  /opt wait ro
+    mount squashfs /dev/blockrom10 /usr/local wait ro
+    mount squashfs /dev/blockrom11 /application wait ro
+    mount yaffs2 mtd@nvm /media/flash/nvm wait noatime
+    mount yaffs2 mtd@userdata /media/flash/userdata wait noatime
+
+#on property:ro.sdklate.start=1
+#    start discserver

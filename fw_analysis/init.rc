@@ -1,0 +1,310 @@
+import /init.gui.rc
+import /init.environ.rc
+import /init.platform.rc
+
+on early-init
+
+on init
+    mkdir /tmp/sp
+    mkdir /tmp/sp/log
+    mkdir /tmp/sp/system/
+    mkdir /tmp/sp/system/lib
+    mkdir /tmp/sp/home
+    mkdir /tmp/sp/mnt
+    mkdir /tmp/sp/var
+    mkdir /tmp/sp/usr/
+    mkdir /tmp/sp/usr/local
+    mkdir /tmp/sp/application
+    mkdir /tmp/sp/media/
+    mkdir /tmp/sp/media/flash/
+    mkdir /tmp/sp/media/flash/nvm
+    mkdir /tmp/sp/media/flash/userdata
+    mkdir /tmp/sp/modules
+    mkdir /var/run
+    mkdir /var/lock
+
+on early-boot
+    exec /bin/sh /sbin/sys_setup.sh
+    insmod /usr/local/drivers/evdev.ko
+    insmod /application/drivers/touch-driver.ko
+    export LATERC /usr/local/sdkinfo.rc
+    trigger sdk_laterc
+    export LATERC /application/appinfo.rc
+    trigger app_laterc
+    trigger sdk-boot
+    #init the bootchart start and stop file
+    #write /media/flash/nvm/bootchart-start 30
+    #write /media/flash/nvm/bootchart-stop 0
+
+on sdk-boot
+    start ts_sdkstart
+    start console
+    start watchdog_pet
+    trigger early-drv-boot
+    class_start normal_start
+
+on early-drv-boot
+    insmod /usr/local/drivers/mmc_core.ko
+
+service watchdog_pet /bin/sh /sbin/start_wd.sh
+    console
+    oneshot
+
+#console service
+service console /bin/sh
+    console
+    user root
+    setenv PS1 "\u@\h:\w\$ "
+
+service TouchCali /bin/sh /sbin/start_touchcali.sh
+    console
+    setenv SDK_STEP1_START "init.svc.servicemanager;init.svc.resourcemanager;init.svc.exeSVCserver;init.svc.uirenderserver;init.svc.combinedserver"
+    oneshot
+    class normal_start
+
+service servicemanager /usr/local/bin/servicemanager
+    console
+    class normal_start
+
+service resourcemanager /usr/local/bin/resourcemanager
+    console
+    class normal_start
+
+service nwserver /usr/local/bin/networkmanager
+    console
+    class normal_start
+
+service startAp /bin/sh /sbin/startup_wifiap.sh
+    console
+    oneshot
+    class normal_start
+
+on property:ro.start.tdLauncher=1
+    start ts_appstart
+    start tdLauncher
+
+on property:ro.start.ncLauncher=1
+    start ts_appstart
+    start ncLauncher
+
+on property:ro.start.Launcher=1
+    start ts_appstart
+    start Launcher
+
+on property:ro.sdkstep1.start=1
+    #Use mdev to make device nodes
+    write /proc/sys/kernel/hotplug /sbin/mdev
+    exec mdev -s
+    #insmod drivers
+    insmod /usr/local/drivers/mmc_block.ko
+    #insmod /usr/local/drivers/spsdv2.ko
+    insmod /usr/local/drivers/sd_mod.ko
+    #insmod the hiddevice driver ,this is for hidraw device,now is ipod
+    insmod /usr/local/drivers/usbhid.ko
+    #start services
+    class_start step1_start
+    trigger start_accessory
+
+on property:ro.sdklate.start=1
+    insmod /usr/local/drivers/fuse.ko
+    insmod /usr/local/drivers/82dtr.ko
+    class_start late_start
+    exec /usr/local/bin/usb_uphy --vbus_off
+    insmod /usr/local/drivers/sp-bc.ko
+    insmod /usr/local/drivers/ehci-hcd.ko
+    insmod /usr/local/drivers/ohci-hcd.ko
+    insmod /usr/local/drivers/spsdc.ko
+    exec /usr/local/bin/volume_control --startup
+    exec /usr/local/bin/usb_control --startup
+    exec /usr/local/bin/device_control --startup
+    exec  /usr/local/bin/usb_uphy --init_uphy
+    exec /usr/local/bin/usb_uphy --vbus_on
+
+on property:fpserver.start=1
+    start fpserver
+
+on property:psserver.start=1
+    start psserver
+
+#Launcher service
+service ncLauncher /application/bin/Launcher --dfb:no-layers-clear
+    console
+    setenv SDK_LATE_START "init.svc.logserver;init.svc.asserver;init.svc.vsserver;init.svc.accessoryserver"
+    setenv SDK_STEP1_START "init.svc.servicemanager;init.svc.resourcemanager;init.svc.exeSVCserver;init.svc.uirenderserver;init.svc.combinedserver"
+    disabled
+    oneshot
+
+service Launcher /application/bin/Launcher
+    console
+    setenv SDK_LATE_START "init.svc.logserver;init.svc.asserver;init.svc.vsserver;init.svc.accessoryserver"
+    setenv SDK_STEP1_START "init.svc.servicemanager;init.svc.resourcemanager;init.svc.exeSVCserver;init.svc.uirenderserver;init.svc.combinedserver"
+    disabled
+    oneshot
+
+service tdLauncher /application/tdLauncher/bin/Launcher
+    console
+    setenv SDK_LATE_START "init.svc.logserver;init.svc.asserver;init.svc.bluetooth_server;init.svc.vsserver;init.svc.aaserver;init.svc.carplayserver;init.svc.iapserver;init.svc.iosmirrorserver;"
+    setenv SDK_STEP1_START "init.svc.servicemanager;init.svc.resourcemanager;init.svc.combinedserver;init.svc.deviceserver;"
+    disabled
+    oneshot
+
+#logcat service
+service logserver /usr/local/bin/log_server
+    console
+    setenv ALOG_OUTPUT "y"
+    setenv ALOG_LEVEL "w"
+    class step1_start
+
+# UiRenderService
+service uirenderserver /usr/local/bin/uirender_server
+    console
+    class step1_start
+
+# VideoService
+service vsserver /usr/local/bin/vs_server
+    console
+    class step1_start
+
+#calss services:AccessoryService
+service asserver /usr/local/bin/as_server
+    console
+    class step1_start
+
+# Combined Server
+service combinedserver /usr/local/bin/combined_server
+    console
+    class step1_start
+
+service bluetooth_server /usr/local/bin/bluetooth_server
+    console
+    class normal_start
+service bt_init_client /usr/local/bin/bt_init_client
+    console
+    oneshot
+    class normal_start
+
+service deviceserver /usr/local/bin/device_server
+    console
+    class step1_start
+
+#service thermalserver /usr/local/bin/thermal
+#    console
+#    class late_start
+
+#dpm service
+#service dpmserver /usr/local/bin/dpm -d 0 -s 1 -w 1 -r 1 -q 1
+#    console
+#    class late_start
+
+#service fpserver /usr/local/bin/fileplayer_server
+#    console
+#    class late_start
+
+#service discserver /usr/local/bin/discplayer_server
+#    console
+#    disabled
+
+# tdboard-auth
+service tdboard-auth /tdGUI/usr/bin/tdboard-auth
+    console
+    disabled
+    oneshot
+
+# PlaybackService
+service psserver /usr/local/bin/ps_server
+    console
+    disabled
+    oneshot
+
+service mdnsd_daemon /usr/local/bin/mdnsd
+    console
+    disabled
+
+service aaserver /usr/local/bin/aa_manager_service
+    console
+    disabled
+    oneshot
+
+service carplayserver /usr/local/bin/apple_carplay_server
+    setenv APPLE_AUTH_CACHE_PATH "/media/flash/nvm"
+    console
+    disabled
+    oneshot
+
+service iapserver /usr/local/bin/apple_iap_server
+    setenv APPLE_AUTH_CACHE_PATH "/media/flash/nvm"
+    console
+    disabled
+    oneshot
+
+service accessoryserver /usr/local/bin/accessory_server
+    console
+    disabled
+    oneshot
+
+service AutolinkService /usr/local/bin/autolink_server
+    console
+    disabled
+    oneshot
+
+service iosmirrorserver /usr/local/bin/iosmirror_server
+    console
+    disabled
+    oneshot
+
+service AirPlayService /usr/local/bin/airplay_server
+    console
+    disabled
+    oneshot
+
+service airplayacc /usr/local/bin/airplay_accessory
+    console
+    disabled
+    oneshot
+
+on start_accessory
+    ifup lo
+    write /proc/sys/net/ipv4/tcp_rmem "1048576 2097152 4194304"
+    write /proc/sys/net/core/rmem_default "2097152"
+    write /proc/sys/net/core/rmem_max "2097152"
+    write /proc/sys/net/core/wmem_max "2097152"
+    insmod /usr/local/drivers/iacp_i2c.ko iacp_addr=0x20
+    start mdnsd_daemon
+    start aaserver
+    start carplayserver
+    start iapserver
+    start iosmirrorserver
+
+service gpsserver /usr/local/bin/gps_server -r
+    console
+    disabled
+
+service gpsmain /usr/local/bin/gps_main
+    console
+    disabled
+
+service locserver /usr/local/bin/location_server
+    console
+    disabled
+
+on gps_start
+    insmod /usr/local/drivers/gps.ko
+    start gpsserver
+    start gpsmain
+    start locserver
+
+service ts_sdkstart /usr/local/bin/timestamp "SDK Start !" 409000
+    console
+    disabled
+    oneshot
+
+service ts_appstart /usr/local/bin/timestamp "APPLICATION Start !" 1409000
+    console
+    disabled
+    oneshot
+
+on property:ro.wifi.start=1
+    insmod /usr/local/drivers/cfg80211.ko
+    insmod /usr/local/drivers/spmmc.ko mode=2
+    write /sys/devices/platform/spmmc.0/config "dma_int_threshold 0"
+    insmod /usr/local/drivers/8821cs.ko

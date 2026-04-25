@@ -1,0 +1,33 @@
+SQUASHFS PARTITION CONTENTS
+============================
+
+83F000.squashfs → squashfs-root (rootfs ~2MB)
+  Key files: init.rc, init.gui.rc, init.platform.rc,
+             init.environ.rc, default.prop
+  /bin, /sbin, /etc, /lib, /usr/sbin/telnetd
+
+A3E000.squashfs → squashfs-root-0 (opt ~238KB)
+  Just: libstdc++.so.6.0.19
+
+A79000.squashfs → squashfs-root-1 (spsdk ~46MB)
+  /bin  - networkmanager, servicemanager, qt tools,
+          aa_manager_service, apple_carplay_server,
+          bluetooth_server, gstreamer, dbus, ffmpeg, etc.
+  /lib  - shared libraries
+  /qt   - Qt framework
+  /etc  - SDK configs
+  /drivers - kernel modules (WiFi, USB, MMC, etc.)
+
+3672000.squashfs → squashfs-root-2 (spapp ~48MB)
+  /siba/bin/appman       - main UI binary (682KB monolithic)
+  /siba/bin/launcher.sh  - startup script
+  /siba/plugins/         - feature plugins (see below)
+  /siba/etc/             - AA/CarPlay/IAP2 configs
+  /siba/tools/           - gdbserver, ncmtest, touchtest
+  /siba/lib/             - app libraries
+  /siba/keymap/          - input keymaps
+  /siba/fonts/           - UI fonts
+  /siba/oemicon/         - OEM branding icons
+  /bin/change_pri        - process priority utility
+  /bin/crash_handler     - crash handler
+  /drivers/              - app-level drivers (touch)

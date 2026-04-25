@@ -1,0 +1,32 @@
+SECURITY & ROOT ACCESS
+======================
+Root password:    NONE (empty)
+Shell:            /bin/ash (busybox)
+Debug mode:       ro.debuggable=1 (enabled by default!)
+Network debug:    ro.debug.by.net=0 (disabled, flip to 1?)
+
+UART ACCESS (no firmware mod needed):
+  Port:   ttyS0 (inittab: ttyS0::respawn:-/bin/sh)
+  Shell:  root shell spawned automatically
+  Baud:   likely 115200
+
+TELNETD (already present, needs init.rc mod):
+  Binary: /usr/sbin/telnetd (busybox also has it built-in)
+  Init.rc mod ready in: squashfs-root-modified/init.rc
+
+NETWORK:
+  WiFi chip: RTL8821CS
+  Mode: AP (startup_wifiap.sh runs on boot)
+  AP started by: wifi_control --enableap
+  DBus namespace: com.techwin.Plugin.*
+
+FILESYSTEM:
+  rootfs:  squashfs (read-only)
+  NVM:     /media/flash/nvm (WRITABLE - persistent storage)
+  runtime: /tmp/sp/ (tmpfs overlay at runtime)
+
+IMPORTANT - NVM TRICK:
+  launcher.sh has commented line:
+  # export SIBA_DIR=/media/flash/nvm/siba
+  Uncomment to run custom siba from writable NVM
+  without reflashing anything!

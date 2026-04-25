@@ -1,0 +1,13 @@
+userAccount@DESKTOP-laptop:/mnt/DMCPA10W-240320(2)$ find _ISPBOOOT.BIN.extracted/squashfs-root-1/etc/ -type f | xargs grep -l "lcd\|display\|resolution\|timing\|lvds" 2>/dev/null
+_ISPBOOOT.BIN.extracted/squashfs-root-1/etc/accessory/iap2_bluetooth_config.xml
+_ISPBOOOT.BIN.extracted/squashfs-root-1/etc/accessory/iap2_carplay_config.xml
+_ISPBOOOT.BIN.extracted/squashfs-root-1/etc/accessory/iap2_car_life_config.xml
+_ISPBOOOT.BIN.extracted/squashfs-root-1/etc/accessory/iap2_device_mode_config.xml
+_ISPBOOOT.BIN.extracted/squashfs-root-1/etc/accessory/iap2_host_mode_config.xml
+_ISPBOOOT.BIN.extracted/squashfs-root-1/etc/accessory/iap2_host_mode_eap_config.xml
+_ISPBOOOT.BIN.extracted/squashfs-root-1/etc/accessory/iap2_iap_mode_config.xml
+_ISPBOOOT.BIN.extracted/squashfs-root-1/etc/accessory/iap2_web_link_config.xml
+_ISPBOOOT.BIN.extracted/squashfs-root-1/etc/androidauto/androidauto_config.xml
+_ISPBOOOT.BIN.extracted/squashfs-root-1/etc/bluetooth/blueware.properties
+_ISPBOOOT.BIN.extracted/squashfs-root-1/etc/carplay/carplay_config.xml
+_ISPBOOOT.BIN.extracted/squashfs-root-1/etc/wifimanager/wpa_0_8.conf

@@ -1,0 +1,19 @@
+DBUS INTERFACES
+===============
+Namespace: com.techwin
+
+Known interfaces:
+  com.techwin.Plugin.AppPlugin/1.0
+  com.techwin.Plugin.StatusBarInterface/1.0
+  siba.BtService (full BT control interface)
+
+Useful DBus calls (once you have a shell):
+  # Enter test/factory mode
+  dbus-send --session --dest=com.techwin.Plugin.AppPlugin \
+    /1.0 com.techwin.Plugin.AppPlugin.onEnterAutoTestMode
+
+  # Set a property
+  setprop ro.debug.by.net 1
+
+  # Read a property  
+  getprop ro.debuggable

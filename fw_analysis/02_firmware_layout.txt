@@ -1,0 +1,19 @@
+FIRMWARE LAYOUT (ISPBOOOT.BIN)
+==============================
+Offset      Size      Description
+----------  --------  -----------
+0x10000     ~426KB    U-Boot (uboot_gemini_evb0326_0937) x3 copies
+0x1D9800    ~2.5MB    eCos RTOS (ecos_gemini_disc_0326_0937)
+0x452C00    ~4MB      Linux Kernel 4.9.217 uImage
+0x83F000    ~2MB      rootfs squashfs (494 inodes)
+0xA3E000    ~238KB    opt squashfs (2 inodes, just libstdc++)
+0xA79000    ~46MB     spsdk squashfs (732 inodes, Qt/SDK)
+0x3672000   ~48MB     spapp squashfs (187 inodes, UI app)
+0x741FC00   -         ISP flash script
+0x7437800   -         ISP gzip archive
+
+PARTITION MAP (from ISP script):
+ecos=4M | kernel=4608K | rootfs=3456K | opt=384K
+spsdk=50M | spapp=48M | nvm=16M | pq=128K
+logo=2432K | tcon=128K | iop_car=256K
+runtime_cfg=1M | vi=128K

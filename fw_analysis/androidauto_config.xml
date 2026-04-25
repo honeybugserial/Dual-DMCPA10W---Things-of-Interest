@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<property>
+<ModuleInfo>
+        <ModuleName value="AndroidAuto"/>
+        <MajorVersion value="4"/>
+        <MinorVersion value="0"/>
+        <ReleaseVersion value="0"/>
+</ModuleInfo>
+	<Connection>
+		<ProbeTimeout value="16"/>
+	</Connection>
+	<CarInfo>
+                <VehicleMake value="Dual"/>
+		<VehicleModel value="After Market"/>
+                <VehicleYear value="2023"/>
+                <HeadUnitMake value="Namsung electronics"/>
+                <HeadUnitModel value="DMCPA10W"/>
+		<HeadUnitSwBuild value="multi"/>
+                <HeadUnitSwVersion value="2.1.8"/>
+	</CarInfo>
+	<DisplayWindow><!-- Head Unit side configuration-->
+		<X_Coordinate value="0"/>
+		<Y_Coordinate value="0"/>
+                <DisplayWidth value="1024"/>
+                <DisplayHeight value="600"/>
+	</DisplayWindow>
+	<Display><!-- Phone side configuration-->
+                <DisplayWidth value="222.72"/><!-- Physical width-->
+                <DisplayHeight value="125.28"/><!-- Physical height-->
+                <PixelAspectRatioE4 value="10420"/><!-- need use (Pixel Aspect Ratio Calculator.xlsx) to calculate, and result need multiply 10000-->
+		<Density value="170"/>
+                <RealDensity value="153"/>
+                <ViewingDistance value="950"/>
+                <Resolution480P value="true"><!-- fps: 30 or 60-->
+                <fps value="60"/>
+                <WidthMargin value="0"/>
+                <HeightMargin value="12.00"/>
+                <Density value="125"/>          <!-- -1 means will use standard resolution to auto calculate -->
+                <RealDensity value="95.037"/>
+		</Resolution480P>
+                <Resolution720P value="true">
+                <fps value="60"/>
+                <WidthMargin value="256"/>
+                <HeightMargin value="120"/>
+                <Density value="160"/>          <!-- -1 means will use standard resolution to auto calculate -->
+                <RealDensity value="121.648"/>
+		</Resolution720P>
+	</Display>
+	<AudioGain><!-- Head Unit side configuration-->
+                <PgaLeft value="2"/>
+                <PgaRight value="2"/>
+                <OpRight value="12"/>
+                <OpLeft value="12"/>
+	</AudioGain>
+	<Audio><!-- Phone side configuration-->
+		<MediaStream value="true"/><!-- optional-->
+		<NavStream value="true"/><!-- optional-->
+		<SystemStream value="false"/><!-- optional-->
+	</Audio>
+	<Input>
+		<TouchScreen value="true">
+			<ScreenType value="1"/><!-- capacitive:1 resistive:2-->
+			<ScreenWidth value="1024"/>
+			<ScreenHeight value="600"/>
+		</TouchScreen>
+		<Key value="true">
+			<KEYCODE_HOME value="false"/>
+			<KEYCODE_BACK value="false"/>
+			<KEYCODE_SEARCH value="true"/>
+                        <KEYCODE_CALL value="false"/>
+                        <KEYCODE_ENDCALL value="false"/>
+			<KEYCODE_MEDIA_NEXT value="true"/>
+                        <KEYCODE_MEDIA_PLAY value="true"/>
+			<KEYCODE_MEDIA_PLAY_PAUSE value="true"/>
+			<KEYCODE_MEDIA_PAUSE value="false"/>
+			<KEYCODE_MEDIA_PREVIOUS value="true"/>
+			<KEYCODE_DPAD_UP value="false"/>
+			<KEYCODE_DPAD_DOWN value="false"/>
+			<KEYCODE_DPAD_LEFT value="false"/>
+			<KEYCODE_DPAD_RIGHT value="false"/>
+			<KEYCODE_DPAD_CENTER value="false"/>
+			<KEYCODE_DPAD_UP_LEFT value="false"/>
+			<KEYCODE_DPAD_DOWN_LEFT value="false"/>
+			<KEYCODE_DPAD_UP_RIGHT value="false"/>
+			<KEYCODE_DPAD_DOWN_RIGHT value="false"/>
+			<KEYCODE_MEDIA value="false"/>
+			<KEYCODE_NAVIGATION value="false"/>
+                        <KEYCODE_TEL value="false"/>
+			<KEYCODE_ENTER value="false"/>
+		</Key>
+	</Input>
+	<Sensor>
+                <SENSOR_LOCATION value="true"/><!-- if the HU has navigation sensors, must be provided-->
+		<SENSOR_COMPASS value="false"/><!-- if the HU has navigation sensors, must be provided-->
+		<SENSOR_SPEED value="false"/><!-- if the HU has navigation sensors, must be provided-->
+		<SENSOR_RPM value="false"/><!-- optional-->
+		<SENSOR_ODOMETER value="false"/><!-- optional-->
+		<SENSOR_FUEL value="false"/><!-- optional-->
+		<SENSOR_PARKING_BRAKE value="true"/><!-- optional-->
+		<SENSOR_GEAR value="false"/><!-- optional-->
+		<SENSOR_OBDII_DIAGNOSTIC_CODE value="false"/><!-- optional-->
+		<SENSOR_NIGHT_MODE value="true"/><!-- required-->
+		<SENSOR_ENVIRONMENT_DATA value="false"/><!-- optional-->
+		<SENSOR_HVAC_DATA value="false"/><!-- optional-->
+		<SENSOR_DRIVING_STATUS_DATA value="true"/><!-- required-->
+		<SENSOR_DEAD_RECKONING_DATA value="false"/><!-- optional-->
+		<SENSOR_PASSENGER_DATA value="false"/><!-- optional-->
+		<SENSOR_DOOR_DATA value="false"/><!-- optional-->
+		<SENSOR_LIGHT_DATA value="false"/><!-- optional-->
+		<SENSOR_TIRE_PRESSURE_DATA value="false"/><!-- optional-->
+		<SENSOR_ACCELEROMETER_DATA value="false"/><!-- if the HU has navigation sensors, must be provided-->
+		<SENSOR_GYROSCOPE_DATA value="false"/><!-- if the HU has navigation sensors, must be provided-->
+                <SENSOR_GPS_SATELLITE_DATA value="true"/><!-- if the HU has navigation sensors, must be provided-->
+                <FuelType value="true"><!-- At last one type needs to be supported -->
+                        <FUEL_TYPE_UNKNOWN value="true"/><!-- if select unknown, other fuel type setting will invalid -->
+                        <FUEL_TYPE_UNLEADED value="false"/>
+                        <FUEL_TYPE_LEADED value="false"/>
+                        <FUEL_TYPE_DIESEL_1 value="false"/>
+                        <FUEL_TYPE_DIESEL_2 value="false"/>
+                        <FUEL_TYPE_BIODIESEL value="false"/>
+                        <FUEL_TYPE_E85 value="false"/>
+                        <FUEL_TYPE_LPG value="false"/>
+                        <FUEL_TYPE_CNG value="false"/>
+                        <FUEL_TYPE_LNG value="false"/>
+                        <FUEL_TYPE_ELECTRIC value="false"/>
+                        <FUEL_TYPE_HYDROGEN value="false"/>
+                        <FUEL_TYPE_OTHER value="false"/>
+                </FuelType>
+                <EvConnectorType value="false"><!-- if support EvConnector, FuelType must support FUEL_TYPE_ELECTRIC -->
+                        <EV_CONNECTOR_TYPE_UNKNOWN value="false"/>
+                        <EV_CONNECTOR_TYPE_J1772 value="false"/>
+                        <EV_CONNECTOR_TYPE_MENNEKES value="false"/>
+                        <EV_CONNECTOR_TYPE_CHADEMO value="false"/>
+                        <EV_CONNECTOR_TYPE_COMBO_1 value="false"/>
+                        <EV_CONNECTOR_TYPE_COMBO_2 value="false"/>
+                        <EV_CONNECTOR_TYPE_TESLA_ROADSTER value="false"/>
+                        <EV_CONNECTOR_TYPE_TESLA_HPWC value="false"/>
+                        <EV_CONNECTOR_TYPE_TESLA_SUPERCHARGER value="false"/>
+                        <EV_CONNECTOR_TYPE_GBT value="false"/>
+                        <EV_CONNECTOR_TYPE_OTHER value="false"/>
+                </EvConnectorType>
+	</Sensor>
+	<GenericNotification value="false">
+	</GenericNotification>
+	<NavigationStatus value="false">
+		<MinIntervalMs value="500"/><!-- -->
+		<Height value="100"/><!-- Hidth in pixels of the image sent in Navigation Next Turn events-->
+		<Width value="100"/><!-- Width in pixels of the image sent in Navigation Next Turn events ,For best results,it should be equal to Hidth -->
+		<ColourDepthBits value="32"/><!-- Colour depth of the image in bits. Legal values are 8, 16 and 32-->
+		<InstrumentClusterType value="2"/><!-- InstrumentClusterType_IMAGE:1 InstrumentClusterType_ENUM:2-->
+	</NavigationStatus>
+	<MediaPlaybackStatus value="false">
+	</MediaPlaybackStatus>
+	<PhoneStatus value="false">
+	</PhoneStatus>
+</property>

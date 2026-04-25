@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<property>
+    <ModuleInfo>
+        <ModuleName value="DMCPA10W"/>
+        <MajorVersion value="2"/>
+        <MinorVersion value="2"/>
+        <ReleaseVersion value="5"/>
+    </ModuleInfo>
+    <OSInfo value="Linux Gemini 3.4.5 armv7l"/>             <!-- modify it by custom -->
+    <firmwareRevision value="2.0.5"/>              <!-- modify it by custom -->
+    <hardwareRevision value="2.0.2"/>              <!-- modify it by custom -->
+    <manufacturer value="AVA Enterprises,Inc"/>                    <!-- modify it by custom -->
+    <model value="DMCPA10W"/>                                 <!-- modify it by custom -->
+    <name value="CarPlay"/>                                 <!-- do not modify it -->
+    <oemIcon>
+        <oemIconDefault value="true">                                       <!-- default png photo; change to true if supplied -->
+            <path value="/application/siba/etc/oemicon_1.png"/>            <!-- modify it by custom path -->
+        </oemIconDefault>
+        <oemIcon120 value="true">                                           <!-- 120x120 pixels png photo; change to true if supplied -->
+            <path value="/application/siba/etc/oemicon_120.png"/>         <!-- modify it by custom path -->
+            <prerendered value="true"/>                                     <!-- Whether or not the icon is pre-rendered (default is true if not present) -->
+        </oemIcon120>
+        <oemIcon180 value="false">                                          <!-- 180x180 pixels png photo; change to true if supplied -->
+            <path value="/application/siba/etc/oemicon_180.png"/>         <!-- modify it by custom path -->
+            <prerendered value="true"/>                                     <!-- Whether or not the icon is pre-rendered (default is true if not present) -->
+        </oemIcon180>
+        <oemIcon256 value="false">                                          <!-- 256x256 pixels png photo; change to true if supplied -->
+            <path value="/application/siba/etc/oemicon_256.png"/>         <!-- modify it by custom path -->
+            <prerendered value="true"/>                                     <!-- Whether or not the icon is pre-rendered (default is true if not present) -->
+        </oemIcon256>
+        <oemIconLabel value="Dual"/>                                    <!-- Will display on CarPlay UI OEMIcon lable, modify it by custom -->
+    </oemIcon>
+    <display>
+        <heightPhysical value="99"/>            <!-- modify it for different product, TODO: should read it from display -->
+        <widthPhysical value="176"/>            <!-- modify it for different product, TODO: should read it from display -->
+        <heightPixels value="600"/>             <!-- modify it for different product -->
+        <widthPixels value="1024"/>              <!-- modify it for different product -->
+        <window value="false">              <!-- normally not changed: if not full screen, change it as true, adjust the CarPlay screen display window-->
+            <x value="0"/>                  <!-- window start position x -->
+            <y value="0"/>                  <!-- window start position y -->
+            <w value="800"/>                <!-- window width pixels, normally set as widthPixels; if value set as 0, will use widthPixels instead -->
+            <h value="480"/>                <!-- window height pixels, normally set as heightPixels; if value set as 0, will use heightPixels instead -->
+        </window>
+        <maxFPS value="30"/>                    <!-- 30: default; 60: for future support(not support now) -->
+        <feature value="8"/>                    <!-- 0x0002(2): knob; 0x0004(4): loFi;  0x0008(8): HiFi;  0x0010(16): touchpad. could support 1+ features, e.g. 24 (0x8 + 0x10) -->
+        <primaryInputDevice value="1"/>         <!-- 0x01 : touchScreen; 0x02 : touchPad; 0x03 : knob-->
+    </display>
+    <HID>                                       <!-- headunit add for customer -->
+        <MultiTouch value="false">              <!-- muliTouch support, if you are not absolutely clear, do not modify it -->
+            <name value="MultiTouch"/>          <!-- if you are not absolutely clear, do not modify it -->
+        </MultiTouch>
+        <SingleTouch value="true">              <!-- singleTouch support, if you are not absolutely clear, do not modify it -->
+            <name value="SingleTouch"/>         <!-- if you are not absolutely clear, do not modify it -->
+        </SingleTouch>
+        <Consumer value="true">                 <!-- Consumer support -->
+            <name value="Consumer"/>            <!-- if you are not absolutely clear, do not modify it -->
+            <key>
+                <ACHome value="false"/>              <!-- modify it by custom -->
+                <ACBack value="false"/>              <!-- modify it by custom -->
+                <Record value="false"/>              <!-- modify it by custom -->
+                <Play value="false"/>                <!-- modify it by custom -->
+                <Pause value="false"/>               <!-- modify it by custom -->
+                <PlayOrPause value="true"/>         <!-- modify it by custom -->
+                <ScanNextTrack value="true"/>       <!-- modify it by custom -->
+                <ScanPreviousTrack value="true"/>   <!-- modify it by custom -->
+            </key>
+        </Consumer>
+        <Telephony value="true">                <!-- Telephony support -->
+            <name value="Telephony"/>           <!-- if you are not absolutely clear, do not modify it -->
+            <key>
+                <HookSwitch value="true"/>          <!-- modify it by custom -->
+                <Flash value="false"/>               <!-- modify it by custom -->
+                <Drop value="true"/>                <!-- modify it by custom -->
+                <Mute value="false"/>                <!-- modify it by custom -->
+                <PhoneKey0 value="false"/>           <!-- modify it by custom -->
+                <PhoneKey1 value="false"/>           <!-- modify it by custom -->
+                <PhoneKey2 value="false"/>           <!-- modify it by custom -->
+                <PhoneKey3 value="false"/>           <!-- modify it by custom -->
+                <PhoneKey4 value="false"/>           <!-- modify it by custom -->
+                <PhoneKey5 value="false"/>           <!-- modify it by custom -->
+                <PhoneKey6 value="false"/>           <!-- modify it by custom -->
+                <PhoneKey7 value="false"/>           <!-- modify it by custom -->
+                <PhoneKey8 value="false"/>           <!-- modify it by custom -->
+                <PhoneKey9 value="false"/>           <!-- modify it by custom -->
+                <PhoneKeyStar value="false"/>        <!-- modify it by custom -->
+                <PhoneKeyPound value="false"/>       <!-- modify it by custom -->
+                <KeyboardDELETE value="false"/>      <!-- modify it by custom -->
+            </key>
+        </Telephony>
+        <Touchpad value="false">                <!-- Touchpad support -->
+            <name value="Touchpad"/>            <!-- if you are not absolutely clear, do not modify it -->
+            <width value="1024"/>               <!-- modify it by custom -->
+            <height value="1024"/>              <!-- modify it by custom -->
+            <widthMM value="80"/>               <!-- modify it by custom -->
+            <heightMM value="80"/>              <!-- modify it by custom -->
+            <characterCount value="2"/>         <!-- modify it by custom -->
+            <key value="false">                 <!-- modify it by custom -->
+                <Button1 value="true"/>
+                <ACBack value="true"/>
+                <ACHome value="true"/>
+            </key>
+        </Touchpad>
+        <Knob value="false">                    <!-- Knob support, not implement now -->
+            <name value="MyKnob"/>                <!-- if you are not absolutely clear, do not modify it -->
+            <ConveySelection value="Button1">      <!-- Must be Z or Button1, select one of the two -->
+                <Z/>
+                <Button1/>
+            </ConveySelection>
+            <Scrolling value="Wheel">      <!-- Must be Rz, Dail or Wheel, select one of the three -->
+                <Rz/>
+                <Dial/>
+                <Wheel/>
+            </Scrolling>
+            <Translation value="true"> <!-- if the accessory has translation movement -->
+                <X/>
+                <Y/>
+            </Translation>
+            <ACBack value="false"/> <!-- if "display.primaryInputDevice" is knob, this must be true -->
+            <ACHome value="false"/>
+        </Knob>
+    </HID>
+    <supports>                                  <!-- These supported features need hardwares -->
+        <bluetooth value="true"/>               <!-- if HeadUnit has bluetooth -->
+        <limitedUI value="false"/>              <!-- true: if headunit would display/hide limited UI elements -->
+        <nightMode value="true"/>               <!-- true: if headunit could supported night mode -->
+        <wireless value="false"/>                <!-- true: if headunit has wireless -->
+        <mic value="false">
+           <OpLeft value="12"/>              <!-- op gain settings, 27.5db -->
+           <OpRight value="12"/>             <!-- op gain settings, 27.5db -->
+           <PgaLeft value="0.0"/>              <!-- pga gain settings, 0.0db -->
+           <PgaRight value="0.0"/>             <!-- pga gain settings, 0.0db -->
+        </mic>
+    </supports>
+</property>
